@@ -1,0 +1,31 @@
+{
+  "name": "tken-litellm-router-config-pack",
+  "version": "1.0.0",
+  "description": "LiteLLM router config examples for OpenAI-compatible base_url, low-cost defaults, and premium fallback routing.",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "check": "node scripts/check.js",
+    "scan:secrets": "node scripts/scan-secrets.js",
+    "verify": "npm run check && npm run scan:secrets"
+  },
+  "keywords": [
+    "litellm",
+    "litellm-config",
+    "openai-compatible",
+    "base-url",
+    "llm-router",
+    "model-fallback",
+    "ai-gateway",
+    "tken"
+  ],
+  "homepage": "https://www.tken.shop/?utm_source=github&utm_medium=package_json&utm_campaign=tken_litellm_router_config_pack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vivian254338489/tken-litellm-router-config-pack.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,12 @@
+# Minimal LiteLLM proxy config for any OpenAI-compatible endpoint.
+
+model_list:
+  - model_name: openai-compatible-default
+    litellm_params:
+      model: openai/${OPENAI_COMPATIBLE_MODEL}
+      api_base: os.environ/OPENAI_COMPATIBLE_API_BASE
+      api_key: os.environ/OPENAI_COMPATIBLE_API_KEY
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 60

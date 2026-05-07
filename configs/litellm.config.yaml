@@ -1,0 +1,59 @@
+# LiteLLM proxy config for low-cost default routing with premium fallback.
+# Docs: https://docs.litellm.ai/docs/proxy/configs
+
+model_list:
+  - model_name: low-cost-default
+    litellm_params:
+      model: openai/${LOW_COST_MODEL_NAME}
+      api_base: os.environ/LOW_COST_API_BASE
+      api_key: os.environ/LOW_COST_API_KEY
+      timeout: 30
+
+  - model_name: premium-fallback
+    litellm_params:
+      model: openai/${PREMIUM_MODEL_NAME}
+      api_base: os.environ/PREMIUM_API_BASE
+      api_key: os.environ/PREMIUM_API_KEY
+      timeout: 60
+
+  - model_name: tken-low-cost
+    litellm_params:
+      model: openai/${TKEN_LOW_COST_MODEL:-deepseek-chat}
+      api_base: os.environ/TKEN_API_BASE
+      api_key: os.environ/TKEN_API_KEY
+      timeout: 30
+
+  - model_name: tken-premium-fallback
+    litellm_params:
+      model: openai/${TKEN_PREMIUM_MODEL:-gpt-4o-mini}
+      api_base: os.environ/TKEN_API_BASE
+      api_key: os.environ/TKEN_API_KEY
+      timeout: 60
+
+  - model_name: openai-compatible-example
+    litellm_params:
+      model: openai/${OPENAI_COMPATIBLE_MODEL}
+      api_base: os.environ/OPENAI_COMPATIBLE_API_BASE
+      api_key: os.environ/OPENAI_COMPATIBLE_API_KEY
+      timeout: 45
+
+litellm_settings:
+  set_verbose: false
+  num_retries: 2
+  request_timeout: 60
+  drop_params: true
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 60
+  fallbacks:
+    - low-cost-default:
+        - premium-fallback
+    - tken-low-cost:
+        - tken-premium-fallback
+  context_window_fallbacks:
+    - low-cost-default:
+        - premium-fallback
+    - tken-low-cost:
+        - tken-premium-fallback

@@ -1,0 +1,38 @@
+{
+  "name": "low-cost-default-with-premium-fallback",
+  "version": "1.0.0",
+  "intent": "Use a low-cost OpenAI-compatible model by default, then fall back to a premium model for provider errors, rate limits, timeouts, or context-window failures.",
+  "public_model_aliases": {
+    "low-cost-default": {
+      "role": "default",
+      "fallbacks": ["premium-fallback"],
+      "recommended_for": [
+        "routine chat",
+        "classification",
+        "summarization",
+        "structured extraction",
+        "draft generation"
+      ]
+    },
+    "premium-fallback": {
+      "role": "fallback",
+      "fallbacks": [],
+      "recommended_for": [
+        "quality escalation",
+        "longer context",
+        "provider outage fallback",
+        "latency-insensitive requests"
+      ]
+    },
+    "tken-low-cost": {
+      "role": "disclosed example endpoint",
+      "api_base": "https://www.tken.shop/v1",
+      "fallbacks": ["tken-premium-fallback"]
+    }
+  },
+  "portable_provider_notes": [
+    "Replace api_base and api_key environment variables with your provider values.",
+    "Keep model aliases stable so application code does not change when router policy changes.",
+    "Use low-cost defaults for most traffic and premium fallback for reliability or quality escalation."
+  ]
+}
